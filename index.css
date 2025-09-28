@@ -1,0 +1,142 @@
+:root {
+  --bg--: rgb(0, 0, 0);
+  --number-btn--: hsl(0, 0%, 20%);
+  ---operator-btn--: hsl(34, 87%, 58%);
+  --special-btn--: hsl(0, 0%, 50%);
+  --round--: 50%;
+  --curved--: 1em;
+
+  --button-size--: 10dvh;
+  --button-font-size--: clamp(0.2em, 5dvh, 5dvh);
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: sans-serif, Arial, Helvetica;
+  border: 0;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100dvw;
+  height: 100dvh;
+}
+
+/* main container */
+.calculator {
+  background-color: var(--bg--);
+  border-radius: var(--curved--);
+  padding: 1em;
+  display: flex;
+  position: relative;
+  gap: 1em;
+  flex-direction: column;
+  width: auto;
+  height: auto;
+  align-items: end;
+}
+
+/* display */
+#display {
+  text-align: end;
+  background-color: var(--bg--);
+  color: white;
+  padding-top: clamp(1em, 8dvh, 3em);
+  font-size: clamp(1em, 5dvw, 1.5em);
+}
+
+.display-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+}
+
+.expression {
+  color: hsl(0, 0%, 100%);
+  position: absolute;
+  bottom: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease, bottom 0.3s ease, color 0.3s ease;
+}
+
+.expression.active {
+  color: hsl(0, 0%, 50%);
+  bottom: 4dvh;
+  opacity: 1;
+}
+
+/* buttons container  */
+.button-container {
+  display: inherit;
+  gap: 1em;
+}
+.row {
+  display: flex;
+  flex: 1;
+  gap: 1em;
+}
+
+/* numbers */
+.number-container {
+  display: inherit;
+  flex-direction: column;
+  gap: 1em;
+}
+.number-container button:active {
+  background-color: hsl(0, 0%, 60%);
+}
+
+.special-button {
+  background-color: var(--special-btn--);
+  color: black;
+}
+
+.number0 {
+  flex: 1;
+  border-radius: var(--curved--);
+  text-align: start;
+  padding-left: 0.5em;
+}
+
+/* operator */
+.operator-container {
+  display: inherit;
+  flex-direction: column;
+  gap: 1em;
+}
+
+.operator-container button {
+  background-color: var(---operator-btn--);
+  color: white;
+}
+.operator-container button:active {
+  background-color: hsl(34, 87%, 80%);
+}
+
+/* buttons */
+button {
+  background-color: var(--number-btn--);
+  color: white;
+  width: clamp(3em, 5dvw, 5em);
+  height: clamp(3em, 5dvw, 5em);
+  border-radius: var(--round--);
+  font-size: clamp(1em, 5dvw, 1.5em);
+  cursor: pointer;
+}
+
+/* footer */
+.footer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  color: hsl(0, 0%, 30%);
+}
+
+.footer h2 {
+  font-size: clamp(1em, 5dvw, 2em);
+}
